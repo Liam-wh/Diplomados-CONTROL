@@ -80,7 +80,7 @@
             <p>{{ temas[p.id|string].resumen or p.descripcion }}</p>
             <div class="card-actions">
               <button type="button" class="button course-cta" data-open="{{ p.id }}" aria-label="Me interesa {{ p.nombre }}">{{ ico('mail') }} Me interesa</button>
-              <a class="button syllabus" href="{{ temas[p.id|string].fuente }}" target="_blank" rel="noopener" aria-label="Ver temario de {{ p.nombre }}">{{ ico('book') }} Ver temario</a>
+              <a class="button syllabus" href="{{ p.brochure }}" target="_blank" rel="noopener" aria-label="Ver folleto PDF de {{ p.nombre }}">{{ ico('book') }} Ver folleto PDF</a>
             </div>
           </div>
         </article>
@@ -214,7 +214,6 @@
   <button type="button" id="once-toggle" aria-controls="once-panel" aria-expanded="false" aria-label="Abrir chat con ONCE">
     <img src="/media/once.png" alt="" width="54" height="54"><span>ONCE<small>Asistente</small></span>
   </button>
-  <script type="application/json" id="once-data">{{ temas|tojson }}</script>
   <script src="/catalogo.js" defer></script>
   <script src="/alumni.js" defer></script>
   <script src="/once.js" defer></script>

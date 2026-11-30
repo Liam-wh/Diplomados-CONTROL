@@ -9,10 +9,11 @@
   const chat = get('once-form');
   const qr = get('qr-dialog');
   get('once-face').src = trigger.querySelector('img').src;
-  const topics = JSON.parse(get('once-data').textContent);
   const courses = [...document.querySelectorAll('#programas [data-program]')].map(el => ({
     id: Number(el.dataset.program), name: el.querySelector('h3').textContent,
-    area: el.dataset.area, fullName: el.dataset.title, el, ...topics[el.dataset.program]
+    area: el.dataset.area, fullName: el.dataset.title, el,
+    resumen: el.querySelector('.course-body > p').textContent,
+    brochure: el.querySelector('.syllabus').href
   }));
   const history = [];
   let lastId = 0;
@@ -78,7 +79,7 @@
     group.className='once-actions';
     const course=courses.find(c=>c.id===result.programa);
     if(course) {
-      action(group,'Ver temario',null,course.fuente);
+      action(group,'Ver folleto PDF',null,course.brochure);
       action(group,'Me interesa',()=>{openChat(false);course.el.querySelector('[data-open]').click();});
     }
     if(result.accion==='qr') action(group,'QR de pago',e=>showQR(e.currentTarget));
@@ -124,7 +125,7 @@
     } else if(/que diplomados hay|catalogo|que areas|lista de diplomados/.test(q)) {
       respuesta='Hay '+courses.length+' diplomados. Puedes explorar estas áreas: '+[...new Set(courses.map(p=>p.area))].join(', ')+'. Elige uno en el selector de este chat para ver qué se estudia.';accion='catalogo';
     } else if(c) {
-      return {respuesta:c.name+'\n'+c.resumen+' Puedes consultar el temario completo aquí.',programa:c.id,accion:'ninguna'};
+      return {respuesta:c.name+'\n'+c.resumen+' Puedes ver los detalles en el folleto del programa.',programa:c.id,accion:'ninguna'};
     } else {
       const terms=q.split(/[^a-z0-9]+/).filter(w=>w.length>=3&&!stop.has(w));
       const matches=courses.filter(c=>terms.some(w=>fold(c.fullName+' '+c.area).split(/[^a-z0-9]+/).includes(w))).slice(0,4);

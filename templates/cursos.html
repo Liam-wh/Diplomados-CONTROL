@@ -1,7 +1,6 @@
 <section class="catalog wrap short-courses" id="cursos" aria-labelledby="courses-title">
   <div class="catalog-head">
     <div><p class="kicker light-rule">Formación continua</p><h2 id="courses-title">Cursos autogestionados</h2></div>
-    <a class="button secondary" href="https://drive.google.com/file/d/1frY5gF4Q1DSjy919k3CutHRQ_YjoPoub/view" target="_blank" rel="noopener">{{ ico('book') }} Catálogo en PDF</a>
   </div>
   <div class="catalog-tools">
     <div class="filters" id="course-filters" role="group" aria-label="Filtrar cursos por área de interés">
@@ -22,7 +21,7 @@
           <h3>{{ c.nombre }}</h3>
           <div class="card-actions">
             <button type="button" class="button course-cta" data-open="{{ c.id }}" aria-label="Registrarse en {{ c.nombre }}">{{ ico('mail') }} Registrarse</button>
-            <a class="button syllabus" href="{{ c.brochure }}" target="_blank" rel="noopener" aria-label="Ver temario de {{ c.nombre }}">{{ ico('book') }} Ver temario</a>
+            <a class="button syllabus" href="{{ c.brochure }}" target="_blank" rel="noopener" aria-label="Ver folleto PDF de {{ c.nombre }}">{{ ico('book') }} Ver folleto PDF</a>
           </div>
         </div>
       </article>
