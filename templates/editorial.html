@@ -89,6 +89,21 @@
       </div>
     </section>
     {% include 'cursos.html' %}
+    <section class="plan wrap" id="plan-externos" aria-labelledby="externos-title">
+      <div class="plan-panel">
+        <div class="plan-intro">
+          <p class="kicker light-rule">Diplomados UPI</p>
+          <h2 id="externos-title">Plan para participantes nuevos o externos</h2>
+          <p>Si te inscribes fuera del Plan Alumni, estos son los importes para cursar el diplomado y obtener el <strong>certificado físico con apostilla</strong>.</p>
+          <a class="button secondary" href="{{ whatsapp_url(telefono, 'Hola, quiero consultar cómo inscribirme a un diplomado como participante nuevo o externo.') }}" target="_blank" rel="noopener">{{ ico('chat') }} Consultar inscripción</a>
+        </div>
+        <div class="plan-prices">
+          <div class="price"><span class="price-icon">{{ ico('book') }}</span><div><strong>Formación</strong><small>Al inscribirte</small></div><b>Bs 1.500</b></div>
+          <div class="price"><span class="price-icon">{{ ico('award') }}</span><div><strong>Certificación</strong><small>Al finalizar el diplomado</small></div><b>Bs 700</b></div>
+          <div class="price"><span class="price-icon">{{ ico('stack') }}</span><strong>Total de referencia</strong><b>Bs 2.200</b></div>
+        </div>
+      </div>
+    </section>
     <section class="plan wrap" id="beca" aria-labelledby="plan-title">
       <div class="plan-panel">
         <div class="plan-intro">
